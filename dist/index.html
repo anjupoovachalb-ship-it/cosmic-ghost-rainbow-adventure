@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cosmic Ghost – Rainbow Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-DB8Xl_Nr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DeQHJ-Sw.css">
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="screen overlay-dark active">
+    <div class="loading-card glass-card">
+      <img src="./assets/hero-ghost.png" alt="Cosmic Ghost" class="hero-avatar pulse" />
+      <h1 class="rainbow-title">COSMIC GHOST</h1>
+      <p class="subtitle">RAINBOW ADVENTURE</p>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill"></div>
+      </div>
+      <p id="loading-text" class="loading-label">Loading Rainbow Galaxy... 0%</p>
+    </div>
+  </div>
+
+  <!-- Language Selection Modal / Screen -->
+  <div id="language-screen" class="screen overlay-blur">
+    <div class="modal-card glass-card">
+      <img src="./assets/hero-ghost.png" alt="Cosmic Ghost" class="hero-avatar-sm" />
+      <h2>Choose Your Language / ഭാഷ തിരഞ്ഞെടുക്കുക</h2>
+      <p class="modal-desc">Select voice-over &amp; interface language</p>
+      <div class="lang-buttons">
+        <button id="btn-lang-en" class="btn btn-rainbow btn-lg">🇺🇸 English</button>
+        <button id="btn-lang-ml" class="btn btn-gold btn-lg">🇮🇳 മലയാളം (Malayalam)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Opening Story Cinematic -->
+  <div id="cinematic-screen" class="screen overlay-dark">
+    <div class="cinematic-box glass-card">
+      <div id="cinematic-visual" class="cinematic-visual">
+        <div class="crystal-glow">💎</div>
+        <img src="./assets/hero-ghost.png" alt="Cosmic Ghost" class="cinematic-hero" />
+      </div>
+      <h2 id="cinematic-title" class="rainbow-title">Rainbow Galaxy</h2>
+      <p id="cinematic-caption" class="cinematic-caption"></p>
+      <div class="cinematic-actions">
+        <button id="btn-cinematic-next" class="btn btn-rainbow">Next ➔</button>
+        <button id="btn-cinematic-skip" class="btn btn-ghost">Skip Intro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Menu -->
+  <div id="menu-screen" class="screen menu-layout">
+    <div class="menu-panel glass-card">
+      <div class="menu-brand">
+        <img src="./assets/hero-ghost.png" alt="Cosmic Ghost" class="menu-badge" />
+        <div>
+          <h1 class="rainbow-title">COSMIC GHOST</h1>
+          <p class="subtitle" data-i18n="gameSubtitle">RAINBOW ADVENTURE</p>
+        </div>
+      </div>
+
+      <div class="menu-stats">
+        <span id="menu-total-stars">⭐ 0 / 60</span>
+        <span id="menu-total-coins">💰 0</span>
+        <span id="menu-unlocked-lv">🌍 1 / 20</span>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-play" class="btn btn-rainbow btn-lg">▶ <span data-i18n="play">Play Adventure</span></button>
+        <button id="btn-levels" class="btn btn-blue">🗺️ <span data-i18n="levelSelect">Level Selection (20 Worlds)</span></button>
+        <button id="btn-story" class="btn btn-purple">🎬 <span data-i18n="watchStory">Watch Story Intro</span></button>
+        <div class="menu-row">
+          <button id="btn-language" class="btn btn-gold">🗣️ <span data-i18n="language">Language</span></button>
+          <button id="btn-settings" class="btn btn-teal">⚙️ <span data-i18n="settings">Settings</span></button>
+        </div>
+        <button id="btn-howto" class="btn btn-ghost">❓ <span data-i18n="howToPlay">How to Play</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Selection Screen -->
+  <div id="levels-screen" class="screen overlay-blur">
+    <div class="levels-modal glass-card">
+      <div class="modal-header">
+        <h2 data-i18n="levelSelectTitle">Select World (20 Levels)</h2>
+        <button id="btn-levels-back" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <div id="levels-grid" class="levels-grid"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-screen" class="screen overlay-blur">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h2 data-i18n="settings">Settings</h2>
+        <button id="btn-settings-close" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <div class="settings-list">
+        <div class="setting-row">
+          <label data-i18n="music">Background Music</label>
+          <div class="setting-controls">
+            <button id="toggle-music" class="btn btn-sm btn-teal">ON</button>
+            <input id="slider-music" type="range" min="0" max="100" value="55" />
+          </div>
+        </div>
+        <div class="setting-row">
+          <label data-i18n="sfx">Sound Effects</label>
+          <div class="setting-controls">
+            <button id="toggle-sfx" class="btn btn-sm btn-teal">ON</button>
+            <input id="slider-sfx" type="range" min="0" max="100" value="75" />
+          </div>
+        </div>
+        <div class="setting-row">
+          <label data-i18n="voiceOver">Voice-Over</label>
+          <div class="setting-controls">
+            <button id="toggle-vo" class="btn btn-sm btn-teal">ON</button>
+            <input id="slider-vo" type="range" min="0" max="100" value="90" />
+          </div>
+        </div>
+        <div class="setting-row">
+          <label data-i18n="language">Language</label>
+          <div class="setting-controls">
+            <button id="btn-set-lang-en" class="btn btn-sm">English</button>
+            <button id="btn-set-lang-ml" class="btn btn-sm">മലയാളം</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label data-i18n="touchControls">Touch Controls</label>
+          <select id="select-touch" class="select-ui">
+            <option value="auto">Auto</option>
+            <option value="on">Always ON</option>
+            <option value="off">OFF</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <button id="btn-unlock-all" class="btn btn-gold btn-sm">🔓 Unlock All 20 Levels</button>
+          <button id="btn-reset-save" class="btn btn-danger btn-sm" data-i18n="resetProgress">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Play Modal -->
+  <div id="howto-screen" class="screen overlay-blur">
+    <div class="modal-card glass-card howto-card">
+      <div class="modal-header">
+        <h2 data-i18n="howToPlay">How to Play</h2>
+        <button id="btn-howto-close" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <div id="howto-body" class="howto-body"></div>
+    </div>
+  </div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="hud-pill level-badge">
+          <span id="hud-level-num">LVL 1</span>
+          <span id="hud-level-name">Rainbow Cloud World</span>
+        </div>
+        <div class="hud-pill health-pill">
+          <div id="hud-hearts" class="hearts-row">❤️❤️❤️❤️❤️</div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="hud-objective" class="hud-pill objective-pill">Reach the Portal!</div>
+        <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+          <span id="boss-name">BOSS</span>
+          <div class="boss-track">
+            <div id="boss-fill" class="boss-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-pill stat-pill">⭐ <span id="hud-stars">0/3</span></div>
+        <div class="hud-pill stat-pill">💰 <span id="hud-coins">0</span></div>
+        <div id="hud-extra-wrap" class="hud-pill stat-pill hidden"><span id="hud-extra">🔑 0/3</span></div>
+        <div class="hud-pill stat-pill">⏱️ <span id="hud-timer">00:00</span></div>
+        <button id="btn-pause" class="btn btn-sm btn-ghost hud-pause-btn" title="Pause (P)">⏸</button>
+      </div>
+    </div>
+
+    <!-- Animated Level Title Splash -->
+    <div id="level-splash" class="level-splash hidden">
+      <h2 id="splash-title" class="rainbow-title">Level 1</h2>
+      <p id="splash-sub">Jump across clouds!</p>
+    </div>
+
+    <!-- Power Unlock Banner -->
+    <div id="power-toast" class="power-toast hidden">
+      <span id="power-toast-icon">🌈</span>
+      <div>
+        <strong id="power-toast-title">Power Unlocked!</strong>
+        <p id="power-toast-desc">Rainbow Dash</p>
+      </div>
+    </div>
+
+    <!-- Bilingual Voice-Over Subtitle Banner -->
+    <div id="vo-subtitle" class="vo-subtitle hidden">
+      <span class="vo-icon">🎙️</span>
+      <span id="vo-text"></span>
+    </div>
+
+    <!-- Special Powers Bar -->
+    <div id="powers-bar" class="powers-bar"></div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="mobile-controls" class="mobile-controls hidden">
+      <div id="joystick-zone" class="joystick-zone">
+        <div id="joystick-base" class="joystick-base">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+      </div>
+      <div class="mobile-actions">
+        <button id="btn-mobile-power" class="mobile-btn mobile-power">⚡</button>
+        <button id="btn-mobile-run" class="mobile-btn mobile-run">💨</button>
+        <button id="btn-mobile-jump" class="mobile-btn mobile-jump">⬆ JUMP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Modal -->
+  <div id="pause-screen" class="screen overlay-blur">
+    <div class="modal-card glass-card">
+      <h2 data-i18n="paused">Game Paused</h2>
+      <div class="menu-buttons">
+        <button id="btn-resume" class="btn btn-rainbow">▶ <span data-i18n="resume">Resume</span></button>
+        <button id="btn-pause-restart" class="btn btn-blue">🔄 <span data-i18n="replay">Restart Level</span></button>
+        <button id="btn-pause-settings" class="btn btn-teal">⚙️ <span data-i18n="settings">Settings</span></button>
+        <button id="btn-pause-menu" class="btn btn-ghost">🏠 <span data-i18n="mainMenu">Main Menu</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Complete Screen -->
+  <div id="complete-screen" class="screen overlay-blur">
+    <div class="modal-card glass-card result-card">
+      <h2 id="complete-title" class="rainbow-title" data-i18n="levelComplete">Level Complete!</h2>
+      <div id="complete-stars" class="result-stars">⭐⭐⭐</div>
+      <div class="result-stats">
+        <div><span data-i18n="score">Score</span>: <strong id="complete-score">0</strong></div>
+        <div><span data-i18n="coins">Coins</span>: <strong id="complete-coins">0</strong></div>
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-next-level" class="btn btn-rainbow btn-lg">Next Level ➔</button>
+        <button id="btn-replay-level" class="btn btn-blue">🔄 <span data-i18n="replay">Replay</span></button>
+        <button id="btn-complete-menu" class="btn btn-ghost">🏠 <span data-i18n="mainMenu">Main Menu</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameover-screen" class="screen overlay-blur">
+    <div class="modal-card glass-card result-card">
+      <h2 class="gameover-title" data-i18n="gameOver">Game Over!</h2>
+      <p id="gameover-msg" class="modal-desc">Cosmic Ghost tripped, but never gives up!</p>
+      <div class="menu-buttons">
+        <button id="btn-retry" class="btn btn-rainbow btn-lg">🔄 <span data-i18n="retry">Retry Level</span></button>
+        <button id="btn-gameover-menu" class="btn btn-ghost">🏠 <span data-i18n="mainMenu">Main Menu</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level 20 Final Galaxy Victory Screen -->
+  <div id="finale-screen" class="screen overlay-dark">
+    <div class="modal-card glass-card finale-card">
+      <div class="finale-crystal">💎🌈✨</div>
+      <img src="./assets/hero-ghost.png" alt="Hero Cosmic Ghost" class="hero-avatar pulse" />
+      <h1 id="finale-headline" class="rainbow-title">YOU SAVED THE RAINBOW GALAXY!</h1>
+      <p id="finale-sub" class="cinematic-caption">
+        The Rainbow Crystal shines brighter than ever! Cosmic Ghost is the hero of the universe!
+      </p>
+      <div class="result-stats">
+        <div>⭐ <strong id="finale-stars">60 / 60</strong></div>
+        <div>💰 <strong id="finale-coins">0</strong></div>
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-play-again" class="btn btn-rainbow btn-lg">🎮 Play Again</button>
+        <button id="btn-finale-menu" class="btn btn-ghost">🏠 Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
